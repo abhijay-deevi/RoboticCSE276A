@@ -1,20 +1,20 @@
-# HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 8 tags on the walls.
-# Origin at one corner; x along one wall, y along the other.
-# TODO: tag IDs/positions are placeholders until we confirm which ID is where.
+# HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 8 tags on the walls (6 in tags).
+# Origin at the bottom-left corner (by tags 4 and 6); x along the bottom wall, y up the left wall.
+# Tags are 1.5 ft from each corner, numbered clockwise from the top of the right wall (no tag 5).
 
 room: 2.7432           # 9 ft
 boundary: 0.3048       # virtual wall: the robot's center stays 1 ft inside the real walls
-lane_spacing: 0.1524   # 6 in between lanes (the robot is 6.5 in wide, so lanes overlap a little)
-robot_width: 0.1651    # 6.5 in: the strip of floor the robot covers as it drives
+robot_width: 0.33      # strip of floor the robot "cleans" (prof: treat the robot as 30-35 cm wide)
+lane_spacing: 0.30     # lanes no further apart than the cleaning width, so neighboring lanes overlap
 
-start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from both walls in the origin corner, facing along x
+start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from the bottom and left walls, facing along the bottom wall (toward tag 3)
 
 tags:
-  1: {x: 0.4572, y: 0.0}
-  8: {x: 2.286,  y: 0.0}
-  7: {x: 2.7432, y: 0.4572}
-  6: {x: 2.7432, y: 2.286}
-  9: {x: 2.286,  y: 2.7432}
-  4: {x: 0.4572, y: 2.7432}
-  3: {x: 0.0,    y: 2.286}
-  2: {x: 0.0,    y: 0.4572}
+  1: {x: 2.7432, y: 2.286}    # right wall, top
+  2: {x: 2.7432, y: 0.4572}   # right wall, bottom
+  3: {x: 2.286,  y: 0.0}      # bottom wall, right
+  4: {x: 0.4572, y: 0.0}      # bottom wall, left
+  6: {x: 0.0,    y: 0.4572}   # left wall, bottom
+  7: {x: 0.0,    y: 2.286}    # left wall, top
+  8: {x: 0.4572, y: 2.7432}   # top wall, left
+  9: {x: 2.286,  y: 2.7432}   # top wall, right

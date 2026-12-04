@@ -10,7 +10,7 @@ from launch.substitutions import PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 
-TAG_SIZE = 0.1524  # black square of our HW5 tags (m). TODO: confirm 6 in is the black square
+TAG_SIZE = 0.1524  # our HW5 tags are 6 in (m)
 
 
 def generate_launch_description():
