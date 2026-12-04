@@ -1,7 +1,7 @@
 # HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 12 tags on the walls (6 in tags).
 # Origin at the bottom-left corner (by tags 4 and 6); x along the bottom wall, y up the left wall.
 # Corner tags are 1.5 ft from each corner, numbered clockwise from the top of the right wall:
-# 1, 2, 3, 4, 6, 7, 8, 9 (no tag 5). Tags 21-24 are in the middle of each wall, clockwise
+# 0, 2, 3, 4, 6, 7, 8, 9 (no tags 1 and 5). Tags 21-24 are in the middle of each wall, clockwise
 # from the right wall.
 
 room: 2.7432           # 9 ft
@@ -12,7 +12,7 @@ lane_spacing: 0.30     # lanes no further apart than the cleaning width, so neig
 start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from the bottom and left walls, facing along the bottom wall (toward tag 3)
 
 tags:
-  1: {x: 2.7432, y: 2.286}    # right wall, top
+  0: {x: 2.7432, y: 2.286}    # right wall, top
   2: {x: 2.7432, y: 0.4572}   # right wall, bottom   (checked with the camera)
   3: {x: 2.286,  y: 0.0}      # bottom wall, right
   4: {x: 0.4572, y: 0.0}      # bottom wall, left
