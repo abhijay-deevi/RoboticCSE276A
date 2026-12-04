@@ -1,7 +1,7 @@
 # HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 12 tags on the walls (6 in tags).
-# Origin at the bottom-left corner (by tags 3 and 4); x along the bottom wall, y up the left wall.
+# Origin at the bottom-left corner (by tags 4 and 6); x along the bottom wall, y up the left wall.
 # Corner tags are 1.5 ft from each corner, numbered clockwise from the top of the right wall:
-# 0, 1, 2, 3, 4, 6, 7, 8 (no tag 5). Tags 21-24 are in the middle of each wall, clockwise
+# 1, 2, 3, 4, 6, 7, 8, 9 (no tag 5). Tags 21-24 are in the middle of each wall, clockwise
 # from the right wall.
 
 room: 2.7432           # 9 ft
@@ -9,17 +9,17 @@ boundary: 0.3048       # virtual wall: the robot's center stays 1 ft inside the 
 robot_width: 0.33      # strip of floor the robot "cleans" (prof: treat the robot as 30-35 cm wide)
 lane_spacing: 0.30     # lanes no further apart than the cleaning width, so neighboring lanes overlap
 
-start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from the bottom and left walls, facing along the bottom wall (toward tag 2)
+start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from the bottom and left walls, facing along the bottom wall (toward tag 3)
 
 tags:
-  0: {x: 2.7432, y: 2.286}    # right wall, top
-  1: {x: 2.7432, y: 0.4572}   # right wall, bottom
-  2: {x: 2.286,  y: 0.0}      # bottom wall, right
-  3: {x: 0.4572, y: 0.0}      # bottom wall, left
-  4: {x: 0.0,    y: 0.4572}   # left wall, bottom
-  6: {x: 0.0,    y: 2.286}    # left wall, top
-  7: {x: 0.4572, y: 2.7432}   # top wall, left
-  8: {x: 2.286,  y: 2.7432}   # top wall, right
+  1: {x: 2.7432, y: 2.286}    # right wall, top
+  2: {x: 2.7432, y: 0.4572}   # right wall, bottom   (checked with the camera)
+  3: {x: 2.286,  y: 0.0}      # bottom wall, right
+  4: {x: 0.4572, y: 0.0}      # bottom wall, left
+  6: {x: 0.0,    y: 0.4572}   # left wall, bottom
+  7: {x: 0.0,    y: 2.286}    # left wall, top
+  8: {x: 0.4572, y: 2.7432}   # top wall, left
+  9: {x: 2.286,  y: 2.7432}   # top wall, right      (checked with the camera)
   21: {x: 2.7432, y: 1.3716}  # right wall, middle
   22: {x: 1.3716, y: 0.0}     # bottom wall, middle
   23: {x: 0.0,    y: 1.3716}  # left wall, middle
