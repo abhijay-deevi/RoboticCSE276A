@@ -1,10 +1,3 @@
-"""HW5: connects the Roomba brain (coverage.py, plain Python) to the robot.
-
-  - camera tag readings -> EKF localization with the known tag map (same as HW4)
-  - every 0.05 s: EKF predict, ask the brain for a wheel command, send it to motor_control
-  - logs go to ~/hw5_runs/run_<date_time>/ (plot them with coverage.py)
-"""
-
 import math
 import os
 import time
@@ -24,22 +17,22 @@ from robot_control.coverage import Roomba, load_map, wheels, wrap
 from robot_control.slam_drive import (START_DELAY, DT, CAMERA_OFFSET, SPEED_NOISE, TURN_NOISE,
                                       MEAS_NOISE, MEAS_NOISE_PER_M, OUTLIER_GATE)
 
-START_POSITION_STD = 0.03          # robot placed by hand: within about 3 cm
-START_ANGLE_STD = math.radians(3)  # and about 3 degrees
-RELOCALIZE_AFTER = 15              # rejected tag readings in a row -> re-localize from 2 tags
-RELOCALIZE_POSITION_STD = 0.05     # pose from 2 tags: good to about 5 cm
-RELOCALIZE_ANGLE_STD = math.radians(5)  # and about 5 degrees
+START_POSITION_STD = 0.03 # this just gives some wiggle room        
+START_ANGLE_STD = math.radians(3)  
+RELOCALIZE_AFTER = 15        
+RELOCALIZE_POSITION_STD = 0.05
+RELOCALIZE_ANGLE_STD = math.radians(5)
 
 
 class RoombaNode(Node):
-    def __init__(self):
+    def __init__(self): # loading up the map and setting up all the parts
         super().__init__('roomba')
         m = load_map(os.path.join(get_package_share_directory('robot_control'),
                                   'config', 'hw5_map.yaml'))
         self.brain = Roomba(m)
         self.tags = m['tags']
 
-        # EKF with the known map: robot at the measured start, every tag fixed in place
+        # we used ekf to help figure out its own position and make the map of tag positions
         self.ekf = EkfSlam(SPEED_NOISE, TURN_NOISE, MEAS_NOISE, MEAS_NOISE_PER_M, OUTLIER_GATE)
         s = m['start']
         self.ekf.ids = list(m['tags'])
@@ -48,14 +41,15 @@ class RoombaNode(Node):
         self.ekf.P = np.diag([START_POSITION_STD ** 2] * 2 + [START_ANGLE_STD ** 2] +
                              [1e-8] * (2 * len(m['tags'])))
 
-        self.v, self.w = 0.0, 0.0
+        self.v, self.w = 0.0, 0.0 # this next stuff is keepign track of stuff
         self.camera_up_time = None
         self.started = False
-        self.last_fix = time.time()   # last accepted tag reading
-        self.rejected_in_row = 0      # tag readings in a row that disagreed with the estimate
+        self.last_fix = time.time()
+        self.rejected_in_row = 0
         self.last_status = 0.0
         self.seen = {}
 
+        # saves trajectory and measurements
         self.run_dir = os.path.expanduser(f"~/hw5_runs/run_{time.strftime('%Y%m%d_%H%M%S')}")
         os.makedirs(self.run_dir)
         # line-buffered so nothing is lost if the run is cut short
@@ -74,17 +68,17 @@ class RoombaNode(Node):
         self.get_logger().info(f'Roomba: {len(self.brain.route) // 2} lanes. '
                                f'Logging to {self.run_dir}. Waiting for camera...')
 
-    def on_detections(self, msg):
+    def on_detections(self, msg): # this gues new cam pics w tags
         if self.camera_up_time is None:
             self.camera_up_time = time.time()
-        if self.v == 0.0 and self.w != 0.0:
-            return  # turning in place: blurry, late images
+        if self.v == 0.0 and self.w != 0.0: 
+            return  # skips bad images
         if Time.from_msg(msg.header.stamp).nanoseconds < self.brain.turn_ended * 1e9:
-            return  # image was taken before the last turn finished: it would undo the turn
+            return 
         readings = []
         for det in msg.detections:
             if det.id not in self.ekf.ids:
-                continue  # not a tag from our map
+                continue
             try:
                 t = self.tf_buffer.lookup_transform('camera_frame', f'tag36h11:{det.id}', Time())
             except Exception:
@@ -92,11 +86,10 @@ class RoombaNode(Node):
             readings.append((det.id, t.transform.translation.z + CAMERA_OFFSET,
                              -t.transform.translation.x))
 
-        # Many readings in a row disagree with the estimate: the estimate is lost, not the tags
-        # (the map is known). With 2 tags in one picture, compute the pose directly and restart.
+        #checks if it needs to re localize
         if self.rejected_in_row >= RELOCALIZE_AFTER and len(readings) >= 2:
             self.relocalize(readings)
-        for tag_id, forward, left in readings:
+        for tag_id, forward, left in readings: # this updates the ekf stuff
             result = self.ekf.update(tag_id, forward, left)
             if result == 'updated':
                 self.last_fix = time.time()
@@ -108,10 +101,10 @@ class RoombaNode(Node):
                                  f'{forward:.4f},{left:.4f},{result}\n')
 
     def relocalize(self, readings):
-        """Robot pose from the two tags furthest apart in one picture: the angle between them as
-        seen by the camera vs. on the map gives the heading, then either tag gives the position."""
+        # gets the pose based off the 2 tags and it gets the 2 farthest ones 
+        # then it compares the directions of the 2 tags and that picks the heading for the robo, then gets tag position and THEN it relocalizes
         (ia, fa, la), (ib, fb, lb) = max(
-            ((a, b) for i, a in enumerate(readings) for b in readings[i + 1:]),
+            ((a, b) for i, a in enumerate(readings) for b in readings[i + 1:]), 
             key=lambda ab: math.hypot(ab[0][1] - ab[1][1], ab[0][2] - ab[1][2]))
         ta, tb = self.tags[ia], self.tags[ib]
         theta = wrap(math.atan2(tb['y'] - ta['y'], tb['x'] - ta['x']) - math.atan2(lb - la, fb - fa))
@@ -124,7 +117,7 @@ class RoombaNode(Node):
         self.get_logger().warn(f'Re-localized from tags {ia} and {ib}: ({self.ekf.x[0]:.2f}, '
                                f'{self.ekf.x[1]:.2f}) facing {math.degrees(theta):.0f} deg')
 
-    def loop(self):
+    def loop(self): # This is like the main process that does the prediction and updates
         if not self.started:
             self.drive(0.0, 0.0)
             if self.camera_up_time is None or time.time() - self.camera_up_time < START_DELAY:
@@ -136,7 +129,7 @@ class RoombaNode(Node):
             self.drive(0.0, 0.0)
             return
 
-        self.ekf.predict(self.v, self.w, DT)
+        self.ekf.predict(self.v, self.w, DT) # this is movement based on the ekf stuf and it does the main step
         x, y, theta = self.ekf.x[0], self.ekf.x[1], self.ekf.x[2]
         now = time.time()
         self.drive(*self.brain.step(x, y, theta, now, self.last_fix))
@@ -144,7 +137,7 @@ class RoombaNode(Node):
                              f'{self.v:.4f},{self.w:.4f},{self.brain.behavior},'
                              f'{self.brain.coverage():.4f}\n')
 
-        if now - self.last_status >= 2.0:  # one status line every 2 s
+        if now - self.last_status >= 2.0: #logging stuff
             self.get_logger().info(
                 f'[{now - self.start_time:5.1f} s] lane {self.brain.index // 2 + 1}/'
                 f'{len(self.brain.route) // 2}, at ({x:.2f}, {y:.2f}) facing '
@@ -153,12 +146,12 @@ class RoombaNode(Node):
             self.seen, self.last_status = {}, now
             for f in (self.traj_file, self.meas_file):
                 f.flush()
-                os.fsync(f.fileno())  # on disk even if the power is cut
+                os.fsync(f.fileno())
         if self.brain.done:
             self.get_logger().info(f'Finished ({self.brain.reason}): covered '
                                    f'{100 * self.brain.coverage():.0f}%. Results in {self.run_dir}')
 
-    def drive(self, v, w):
+    def drive(self, v, w): 
         self.v, self.w = v, w
         msg = Float32MultiArray()
         msg.data = [float(c) for c in wheels(v, w)]  # [left, right]
