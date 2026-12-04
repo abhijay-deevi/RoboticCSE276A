@@ -1,0 +1,20 @@
+# HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 8 tags on the walls.
+# Origin at one corner; x along one wall, y along the other.
+# TODO: tag IDs/positions are placeholders until we confirm which ID is where.
+
+room: 2.7432           # 9 ft
+boundary: 0.3048       # virtual wall: the robot's center stays 1 ft inside the real walls
+lane_spacing: 0.1524   # 6 in between lanes (the robot is 6.5 in wide, so lanes overlap a little)
+robot_width: 0.1651    # 6.5 in: the strip of floor the robot covers as it drives
+
+start: {x: 0.3048, y: 0.3048, theta: 0.0}   # 1 ft from both walls in the origin corner, facing along x
+
+tags:
+  1: {x: 0.4572, y: 0.0}
+  8: {x: 2.286,  y: 0.0}
+  7: {x: 2.7432, y: 0.4572}
+  6: {x: 2.7432, y: 2.286}
+  9: {x: 2.286,  y: 2.7432}
+  4: {x: 0.4572, y: 2.7432}
+  3: {x: 0.0,    y: 2.286}
+  2: {x: 0.0,    y: 0.4572}
