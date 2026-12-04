@@ -22,8 +22,12 @@ import yaml
 # Driving settings measured on this floor in HW3/HW4
 DRIVE_SPEED = 0.75 * 1.22 / 5.8   # m/s at wheel command 0.15 (4 ft took 5.8 s at 0.20)
 DRIVE_COMMAND = 0.15              # wheel command for DRIVE_SPEED
-TURN_RATE = math.pi / 1.25        # rad/s in short bursts at TURN_STRENGTH (HW4 turn test)
-TURN_STRENGTH = 0.45              # wheel command for turning in place
+TURN_RATE = math.pi / 1.25        # rad/s turning LEFT in short bursts at TURN_STRENGTH (HW4 turn test)
+TURN_STRENGTH = 0.45              # wheel command for turning left in place
+# Right turns are much weaker at the same command: the right-turn test gave ~22 deg instead of 90
+# at 0.45. At 0.6 the same bursts turned almost 90 deg, so right turns get their own numbers.
+RIGHT_TURN_RATE = 0.9 * TURN_RATE  # rad/s turning RIGHT at RIGHT_TURN_STRENGTH
+RIGHT_TURN_STRENGTH = 0.6
 TURN_BURST = 0.2                  # longest single turn burst (s)
 MIN_TURN = 0.1                    # shortest turn burst that actually moves the wheels (s)
 DRIVE_BURST = 0.8                 # re-aim at the target this often while driving (s)
@@ -140,8 +144,9 @@ class Roomba:
             if self.v != 0.0:                     # still rolling: stop before turning
                 self.rest_until = now + REST
                 return self.set(0.0, 0.0)
-            self.burst_until = now + max(MIN_TURN, min(TURN_BURST, abs(angle_error) / TURN_RATE))
-            return self.set(0.0, math.copysign(TURN_RATE, angle_error))
+            rate = TURN_RATE if angle_error > 0 else RIGHT_TURN_RATE
+            self.burst_until = now + max(MIN_TURN, min(TURN_BURST, abs(angle_error) / rate))
+            return self.set(0.0, math.copysign(rate, angle_error))
         self.burst_until = now + max(0.1, min(DRIVE_BURST, distance / DRIVE_SPEED))
         return self.set(DRIVE_SPEED, HEADING_GAIN * angle_error)
 
@@ -169,7 +174,10 @@ class Roomba:
 def wheels(v, w):
     """Speed (m/s) and turn rate (rad/s) -> [left, right] wheel commands."""
     forward = v * DRIVE_COMMAND / DRIVE_SPEED
-    turn = w * TURN_STRENGTH / TURN_RATE
+    if w >= 0:
+        turn = w * TURN_STRENGTH / TURN_RATE
+    else:
+        turn = w * RIGHT_TURN_STRENGTH / RIGHT_TURN_RATE   # right turns need a stronger command
     return forward - turn, forward + turn
 
 
