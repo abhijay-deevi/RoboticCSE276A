@@ -1,0 +1,211 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu/.ros/log/2026-12-04-05-48-29-209158-ubuntu-9237
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_vision_camera_node-1]: process started with pid [9243]
+[INFO] [foxglove_bridge-2]: process started with pid [9244]
+[INFO] [apriltag_node-3]: process started with pid [9245]
+[INFO] [motor_control-4]: process started with pid [9246]
+[INFO] [roomba-5]: process started with pid [9247]
+[foxglove_bridge-2] [INFO] [1796363309.475621707] [foxglove_bridge]: Starting foxglove_bridge (jazzy, 3.5.0@)
+[foxglove_bridge-2] [2026-12-04T05:48:29Z INFO  foxglove::websocket::server] Started server on 0.0.0.0:8765
+[foxglove_bridge-2] [INFO] [1796363309.481980005] [foxglove_bridge]: Server listening on port 8765
+[foxglove_bridge-2] [INFO] [1796363309.484440797] [foxglove_bridge]: Advertising new channel 2 for topic "/rosout"
+[foxglove_bridge-2] [INFO] [1796363309.486240467] [foxglove_bridge]: Advertising new channel 3 for topic "/parameter_events"
+[robot_vision_camera_node-1] [INFO] [1796363309.538745021] [robot_vision_camera]: frame_rate: 10
+[robot_vision_camera_node-1] [INFO] [1796363309.539025479] [robot_vision_camera]: width: 1280
+[robot_vision_camera_node-1] [INFO] [1796363309.539047665] [robot_vision_camera]: height: 720
+[robot_vision_camera_node-1] [INFO] [1796363309.539057092] [robot_vision_camera]: camera_id: 0
+[robot_vision_camera_node-1] [INFO] [1796363309.539065842] [robot_vision_camera]: input_format: NV12
+[robot_vision_camera_node-1] [INFO] [1796363309.539076050] [robot_vision_camera]: output_format: BGR
+[robot_vision_camera_node-1] [INFO] [1796363309.539085476] [robot_vision_camera]: topic_name: camera/image_raw
+[robot_vision_camera_node-1] [INFO] [1796363309.539094747] [robot_vision_camera]: image_compress: true
+[robot_vision_camera_node-1] [INFO] [1796363309.539103548] [robot_vision_camera]: image_rectify: true
+[robot_vision_camera_node-1] [INFO] [1796363309.539113392] [robot_vision_camera]: jpeg_quality: 90
+[robot_vision_camera_node-1] [INFO] [1796363309.539124121] [robot_vision_camera]: brightness: 0.05
+[robot_vision_camera_node-1] [INFO] [1796363309.539140214] [robot_vision_camera]: contrast: 1.00
+[robot_vision_camera_node-1] [INFO] [1796363309.539152922] [robot_vision_camera]: saturation: 0.20
+[robot_vision_camera_node-1] [INFO] [1796363309.539164015] [robot_vision_camera]: hue: 0.10
+[robot_vision_camera_node-1] [INFO] [1796363309.547345160] [robot_vision_camera]: Camera info loaded successfully from: /home/ubuntu/RoboticCSE276A/install/robot_vision_camera/share/robot_vision_camera/config/camera_parameter.yaml
+[robot_vision_camera_node-1] [INFO] [1796363309.555511566] [robot_vision_camera]: Rectify ready. size=1280x720, D=1x5, K=(615.309,0,640.337 | 0,617.398,299.961 | 0,0,1)
+[foxglove_bridge-2] [INFO] [1796363309.565958354] [foxglove_bridge]: Advertising new channel 4 for topic "/detections"
+[foxglove_bridge-2] [INFO] [1796363309.566318080] [foxglove_bridge]: Advertising new channel 5 for topic "/camera/image_raw/compressed"
+[foxglove_bridge-2] [INFO] [1796363309.566538644] [foxglove_bridge]: Advertising new channel 6 for topic "/camera/image_raw"
+[foxglove_bridge-2] [INFO] [1796363309.567104612] [foxglove_bridge]: Advertising new channel 7 for topic "/tf"
+[robot_vision_camera_node-1] [INFO] [1796363309.567137476] [robot_vision_camera]: Input caps: video/x-raw,format=NV12,width=1280,height=720,framerate=10/1
+[robot_vision_camera_node-1] [INFO] [1796363309.567177943] [robot_vision_camera]: Output caps: video/x-raw,format=BGR
+[robot_vision_camera_node-1] [INFO] [1796363309.567194505] [robot_vision_camera]: Camera ID: 0
+[foxglove_bridge-2] [INFO] [1796363309.567657143] [foxglove_bridge]: Advertising new channel 8 for topic "/camera/camera_info"
+[robot_vision_camera_node-1] failed to get driver name for fd 29
+[robot_vision_camera_node-1] MESA-LOADER: failed to retrieve device information
+[robot_vision_camera_node-1] failed to get driver name for fd 29
+[robot_vision_camera_node-1] [INFO] [1796363309.694475832] [robot_vision_camera]: GStreamer pipeline built successfully
+[robot_vision_camera_node-1] [INFO] [1796363309.837222087] [robot_vision_camera]: GStreamer pipeline started
+[foxglove_bridge-2] [INFO] [1796363310.078353484] [foxglove_bridge]: Advertising new channel 9 for topic "/motor_commands"
+[foxglove_bridge-2] [INFO] [1796363310.078608474] [foxglove_bridge]: Advertising new channel 10 for topic "/imu_data"
+[motor_control-4] [INFO] [1796363310.090328859] [motor_controller_node]: Serial connection established on /dev/ttyUSB0
+[motor_control-4] [INFO] [1796363310.093997417] [motor_controller_node]: Motor Controller Node with IMU started
+[motor_control-4] [INFO] [1796363310.094657548] [motor_controller_node]: Listening for motor commands on topic: motor_commands
+[motor_control-4] [INFO] [1796363310.095384916] [motor_controller_node]: Publishing IMU data on topic: imu_data
+[motor_control-4] [INFO] [1796363310.096084264] [motor_controller_node]: Safety timeout set to 0.15 seconds
+[motor_control-4] [INFO] [1796363310.096695542] [motor_controller_node]: Requesting IMU data at 50Hz
+[roomba-5] [INFO] [1796363310.234277100] [roomba]: Roomba: 9 lanes. Logging to /home/ubuntu/hw5_runs/run_20261204_054830. Waiting for camera...
+[motor_control-4] [WARN] [1796363310.243321337] [motor_controller_node]: No motor commands received for 0.2s - applying safety stop
+[motor_control-4] [INFO] [1796363310.262537581] [motor_controller_node]: Motor commands resumed - exiting safety timeout
+[foxglove_bridge-2] [INFO] [1796363310.593399501] [foxglove_bridge]: Advertising new channel 11 for topic "/tf_static"
+[roomba-5] [INFO] [1796363313.264275763] [roomba]: GO!
+[roomba-5] [INFO] [1796363313.268875014] [roomba]: [  0.0 s] lane 1/9, at (0.41, 0.38) facing 4 deg, cover, covered 1%, tags seen {2: 24, 9: 24, 21: 1}
+[roomba-5] [INFO] [1796363315.320674129] [roomba]: [  2.1 s] lane 1/9, at (0.70, 0.42) facing -2 deg, cover, covered 3%, tags seen {2: 13, 9: 10, 21: 15, 22: 6}
+[roomba-5] [INFO] [1796363317.368907225] [roomba]: [  4.1 s] lane 1/9, at (1.04, 0.43) facing -4 deg, cover, covered 5%, tags seen {2: 16, 21: 16, 22: 7}
+[roomba-5] [INFO] [1796363319.415848280] [roomba]: [  6.1 s] lane 1/9, at (1.39, 0.43) facing -5 deg, cover, covered 7%, tags seen {2: 19, 21: 13}
+[roomba-5] [INFO] [1796363321.415526188] [roomba]: [  8.1 s] lane 1/9, at (1.75, 0.44) facing -7 deg, cover, covered 9%, tags seen {2: 19, 21: 18}
+[roomba-5] [INFO] [1796363323.417081361] [roomba]: [ 10.2 s] lane 1/9, at (2.12, 0.42) facing -13 deg, cover, covered 11%, tags seen {2: 20, 21: 7}
+[roomba-5] [INFO] [1796363325.427519727] [roomba]: [ 12.2 s] lane 1/9, at (2.29, 0.43) facing -40 deg, cover, covered 12%, tags seen {2: 14}
+[roomba-5] [INFO] [1796363327.467319566] [roomba]: [ 14.2 s] lane 1/9, at (2.39, 0.34) facing -42 deg, cover, covered 12%, tags seen {2: 3}
+[roomba-5] [INFO] [1796363329.517583995] [roomba]: [ 16.2 s] lane 2/9, at (2.43, 0.30) facing -3 deg, cover, covered 13%, tags seen none
+[roomba-5] [INFO] [1796363331.515660729] [roomba]: [ 18.2 s] lane 2/9, at (2.43, 0.30) facing 55 deg, cover, covered 13%, tags seen {9: 4}
+[roomba-5] [INFO] [1796363333.568802533] [roomba]: [ 20.3 s] lane 2/9, at (2.43, 0.33) facing 80 deg, cover, covered 13%, tags seen {24: 12, 9: 11}
+[roomba-5] [INFO] [1796363335.564903651] [roomba]: [ 22.3 s] lane 2/9, at (2.46, 0.43) facing 103 deg, cover, covered 13%, tags seen {24: 12, 9: 11}
+[roomba-5] [INFO] [1796363337.574594137] [roomba]: [ 24.3 s] lane 2/9, at (2.45, 0.56) facing 130 deg, cover, covered 13%, tags seen {9: 15, 24: 17}
+[roomba-5] [INFO] [1796363339.567687178] [roomba]: [ 26.3 s] lane 2/9, at (2.46, 0.56) facing 161 deg, cover, covered 13%, tags seen {9: 8, 24: 8, 23: 6}
+[roomba-5] [INFO] [1796363341.622874655] [roomba]: [ 28.4 s] lane 2/9, at (2.40, 0.57) facing 174 deg, cover, covered 14%, tags seen {23: 11, 24: 13, 22: 8, 7: 6}
+[roomba-5] [INFO] [1796363343.665188191] [roomba]: [ 30.4 s] lane 2/9, at (2.10, 0.61) facing 178 deg, cover, covered 15%, tags seen {23: 19, 24: 3, 22: 3}
+[roomba-5] [INFO] [1796363345.665803163] [roomba]: [ 32.4 s] lane 2/9, at (1.80, 0.64) facing -180 deg, cover, covered 16%, tags seen {23: 19}
+[roomba-5] [INFO] [1796363347.666065797] [roomba]: [ 34.4 s] lane 2/9, at (1.49, 0.66) facing -178 deg, cover, covered 17%, tags seen {23: 19}
+[roomba-5] [INFO] [1796363349.714534284] [roomba]: [ 36.4 s] lane 2/9, at (1.17, 0.69) facing -175 deg, cover, covered 18%, tags seen {23: 21}
+[roomba-5] [INFO] [1796363351.715559270] [roomba]: [ 38.4 s] lane 2/9, at (0.85, 0.70) facing -171 deg, cover, covered 20%, tags seen {23: 19}
+[roomba-5] [INFO] [1796363353.767451206] [roomba]: [ 40.5 s] lane 2/9, at (0.53, 0.64) facing -164 deg, cover, covered 21%, tags seen {23: 4}
+[roomba-5] [INFO] [1796363355.815434221] [roomba]: [ 42.5 s] lane 3/9, at (0.31, 0.57) facing -162 deg, cover, covered 22%, tags seen none
+[roomba-5] [INFO] [1796363357.823607767] [roomba]: [ 44.6 s] lane 3/9, at (0.31, 0.57) facing 140 deg, cover, covered 22%, tags seen none
+[roomba-5] [INFO] [1796363359.865218357] [roomba]: [ 46.6 s] lane 3/9, at (0.32, 0.62) facing 87 deg, cover, covered 22%, tags seen {8: 9, 24: 9}
+[roomba-5] [INFO] [1796363361.865805306] [roomba]: [ 48.6 s] lane 3/9, at (0.34, 0.75) facing 100 deg, cover, covered 22%, tags seen {8: 14, 24: 15}
+[roomba-5] [INFO] [1796363363.869041990] [roomba]: [ 50.6 s] lane 3/9, at (0.25, 0.88) facing 113 deg, cover, covered 23%, tags seen {8: 15, 24: 15, 23: 4}
+[roomba-5] [INFO] [1796363365.915343470] [roomba]: [ 52.6 s] lane 3/9, at (0.25, 0.89) facing 50 deg, cover, covered 23%, tags seen {8: 9, 24: 9}
+[roomba-5] [INFO] [1796363367.915340983] [roomba]: [ 54.6 s] lane 3/9, at (0.23, 0.90) facing -4 deg, cover, covered 23%, tags seen {8: 4, 21: 9, 24: 9, 2: 5, 22: 1}
+[roomba-5] [INFO] [1796363369.965205080] [roomba]: [ 56.7 s] lane 3/9, at (0.44, 0.91) facing -2 deg, cover, covered 24%, tags seen {22: 11, 21: 18, 2: 5}
+[roomba-5] [INFO] [1796363371.968630416] [roomba]: [ 58.7 s] lane 3/9, at (0.75, 0.90) facing -2 deg, cover, covered 25%, tags seen {21: 20, 2: 12, 9: 2}
+[roomba-5] [INFO] [1796363374.017206709] [roomba]: [ 60.7 s] lane 3/9, at (1.08, 0.90) facing -2 deg, cover, covered 26%, tags seen {2: 18, 21: 20}
+[roomba-5] [INFO] [1796363376.019265494] [roomba]: [ 62.7 s] lane 3/9, at (1.42, 0.90) facing -3 deg, cover, covered 27%, tags seen {2: 17, 21: 20, 3: 2}
+[roomba-5] [INFO] [1796363378.075941038] [roomba]: [ 64.8 s] lane 3/9, at (1.77, 0.90) facing -4 deg, cover, covered 29%, tags seen {2: 20, 21: 20}
+[roomba-5] [INFO] [1796363380.118835341] [roomba]: [ 66.9 s] lane 3/9, at (2.16, 0.90) facing -7 deg, cover, covered 31%, tags seen {2: 22, 21: 22}
+[roomba-5] [INFO] [1796363382.169059100] [roomba]: [ 68.9 s] lane 4/9, at (2.40, 0.86) facing -14 deg, cover, covered 32%, tags seen {2: 4, 21: 2}
+[roomba-5] [INFO] [1796363384.216426797] [roomba]: [ 71.0 s] lane 4/9, at (2.40, 0.86) facing 42 deg, cover, covered 32%, tags seen {9: 3}
+[roomba-5] [INFO] [1796363386.265288900] [roomba]: [ 73.0 s] lane 4/9, at (2.41, 0.90) facing 77 deg, cover, covered 32%, tags seen {9: 9, 24: 6}
+[roomba-5] [INFO] [1796363388.277552047] [roomba]: [ 75.0 s] lane 4/9, at (2.46, 1.11) facing 80 deg, cover, covered 33%, tags seen {9: 18, 24: 19}
+[roomba-5] [INFO] [1796363390.315840588] [roomba]: [ 77.0 s] lane 4/9, at (2.46, 1.12) facing 134 deg, cover, covered 33%, tags seen {9: 6, 24: 6, 23: 1, 7: 1}
+[roomba-5] [INFO] [1796363392.317421584] [roomba]: [ 79.0 s] lane 4/9, at (2.47, 1.12) facing 180 deg, cover, covered 33%, tags seen {9: 8, 23: 4, 24: 8, 7: 6}
+[roomba-5] [INFO] [1796363394.366511937] [roomba]: [ 81.1 s] lane 4/9, at (2.28, 1.15) facing 175 deg, cover, covered 34%, tags seen {24: 18, 7: 2, 23: 3}
+[roomba-5] [INFO] [1796363396.421235609] [roomba]: [ 83.2 s] lane 4/9, at (1.97, 1.17) facing 180 deg, cover, covered 35%, tags seen {24: 4, 7: 5, 23: 2}
+[roomba-5] [INFO] [1796363398.468632756] [roomba]: [ 85.2 s] lane 4/9, at (1.65, 1.20) facing -178 deg, cover, covered 37%, tags seen {7: 5, 23: 14}
+[roomba-5] [INFO] [1796363400.521087149] [roomba]: [ 87.3 s] lane 4/9, at (1.32, 1.21) facing -176 deg, cover, covered 38%, tags seen {23: 14}
+[roomba-5] [INFO] [1796363402.565180889] [roomba]: [ 89.3 s] lane 4/9, at (0.98, 1.23) facing -173 deg, cover, covered 40%, tags seen {23: 21}
+[roomba-5] [INFO] [1796363404.568597959] [roomba]: [ 91.3 s] lane 4/9, at (0.64, 1.23) facing -167 deg, cover, covered 42%, tags seen {23: 20}
+[roomba-5] [INFO] [1796363406.617002913] [roomba]: [ 93.4 s] lane 4/9, at (0.44, 1.24) facing -128 deg, cover, covered 43%, tags seen {23: 18}
+[roomba-5] [INFO] [1796363408.665310299] [roomba]: [ 95.4 s] lane 4/9, at (0.36, 1.14) facing -134 deg, cover, covered 43%, tags seen none
+[roomba-5] [INFO] [1796363410.715346042] [roomba]: [ 97.4 s] lane 5/9, at (0.29, 1.11) facing -149 deg, cover, covered 43%, tags seen none
+[roomba-5] [INFO] [1796363412.718702783] [roomba]: [ 99.4 s] lane 5/9, at (0.29, 1.11) facing 153 deg, cover, covered 43%, tags seen none
+[roomba-5] [INFO] [1796363414.719653759] [roomba]: [101.5 s] lane 5/9, at (0.29, 1.12) facing 94 deg, cover, covered 43%, tags seen {8: 7, 24: 4}
+[roomba-5] [INFO] [1796363416.767890608] [roomba]: [103.5 s] lane 5/9, at (0.28, 1.40) facing 87 deg, cover, covered 45%, tags seen {8: 20, 24: 21}
+[roomba-5] [INFO] [1796363418.765666092] [roomba]: [105.5 s] lane 5/9, at (0.27, 1.42) facing 44 deg, cover, covered 45%, tags seen {8: 9, 24: 8, 21: 2}
+[roomba-5] [INFO] [1796363420.770893892] [roomba]: [107.5 s] lane 5/9, at (0.26, 1.44) facing 0 deg, cover, covered 45%, tags seen {8: 1, 21: 10, 24: 10, 2: 7, 22: 4}
+[roomba-5] [INFO] [1796363422.818407589] [roomba]: [109.5 s] lane 5/9, at (0.56, 1.44) facing -2 deg, cover, covered 46%, tags seen {2: 13, 21: 20, 22: 1, 24: 10}
+[roomba-5] [INFO] [1796363424.865113120] [roomba]: [111.6 s] lane 5/9, at (0.88, 1.44) facing -2 deg, cover, covered 47%, tags seen {21: 20, 2: 15}
+[roomba-5] [INFO] [1796363426.865529012] [roomba]: [113.6 s] lane 5/9, at (1.22, 1.44) facing -2 deg, cover, covered 48%, tags seen {2: 18, 21: 20, 9: 7, 3: 1, 0: 1}
+[roomba-5] [INFO] [1796363428.916224936] [roomba]: [115.6 s] lane 5/9, at (1.58, 1.44) facing -3 deg, cover, covered 50%, tags seen {2: 19, 21: 20, 0: 3}
+[roomba-5] [INFO] [1796363430.917421963] [roomba]: [117.6 s] lane 5/9, at (1.96, 1.43) facing -5 deg, cover, covered 51%, tags seen {2: 15, 21: 20, 0: 1}
+[roomba-5] [INFO] [1796363432.965370921] [roomba]: [119.7 s] lane 5/9, at (2.32, 1.41) facing -10 deg, cover, covered 53%, tags seen {21: 21}
+[roomba-5] [INFO] [1796363434.972248281] [roomba]: [121.7 s] lane 5/9, at (2.38, 1.40) facing -30 deg, cover, covered 53%, tags seen {21: 2}
+[roomba-5] [INFO] [1796363437.014915053] [roomba]: [123.7 s] lane 6/9, at (2.44, 1.37) facing 7 deg, cover, covered 53%, tags seen none
+[roomba-5] [INFO] [1796363439.015257408] [roomba]: [125.7 s] lane 6/9, at (2.44, 1.37) facing 57 deg, cover, covered 53%, tags seen {9: 4}
+[roomba-5] [INFO] [1796363441.017498012] [roomba]: [127.8 s] lane 6/9, at (2.44, 1.37) facing 92 deg, cover, covered 53%, tags seen {9: 8, 24: 5}
+[roomba-5] [INFO] [1796363443.067877056] [roomba]: [129.8 s] lane 6/9, at (2.46, 1.59) facing 91 deg, cover, covered 54%, tags seen {9: 19, 24: 19}
+[roomba-5] [INFO] [1796363445.118318476] [roomba]: [131.8 s] lane 6/9, at (2.47, 1.64) facing 117 deg, cover, covered 54%, tags seen {9: 14, 24: 14, 0: 2}
+[roomba-5] [INFO] [1796363447.165006578] [roomba]: [133.9 s] lane 6/9, at (2.48, 1.63) facing -178 deg, cover, covered 54%, tags seen {9: 7, 24: 7, 7: 4, 23: 3}
+[roomba-5] [INFO] [1796363449.168041097] [roomba]: [135.9 s] lane 6/9, at (2.29, 1.66) facing 176 deg, cover, covered 55%, tags seen {24: 17, 7: 1}
+[roomba-5] [INFO] [1796363451.222795539] [roomba]: [138.0 s] lane 6/9, at (1.99, 1.69) facing 180 deg, cover, covered 56%, tags seen {24: 15, 7: 7}
+[roomba-5] [INFO] [1796363453.265159217] [roomba]: [140.0 s] lane 6/9, at (1.67, 1.69) facing -178 deg, cover, covered 58%, tags seen {7: 4, 23: 1}
+[roomba-5] [INFO] [1796363455.265512013] [roomba]: [142.0 s] lane 6/9, at (1.34, 1.71) facing -178 deg, cover, covered 59%, tags seen {7: 10, 23: 4}
+[roomba-5] [INFO] [1796363457.266362067] [roomba]: [144.0 s] lane 6/9, at (0.98, 1.73) facing -176 deg, cover, covered 60%, tags seen {7: 16, 23: 8}
+[roomba-5] [INFO] [1796363459.266989718] [roomba]: [146.0 s] lane 6/9, at (0.62, 1.72) facing -171 deg, cover, covered 62%, tags seen {23: 20}
+[roomba-5] [INFO] [1796363461.321312686] [roomba]: [148.1 s] lane 6/9, at (0.43, 1.70) facing -145 deg, cover, covered 63%, tags seen {23: 9}
+[roomba-5] [INFO] [1796363463.368269292] [roomba]: [150.1 s] lane 7/9, at (0.32, 1.63) facing -152 deg, cover, covered 63%, tags seen none
+[roomba-5] [INFO] [1796363465.424053163] [roomba]: [152.2 s] lane 7/9, at (0.32, 1.63) facing 143 deg, cover, covered 63%, tags seen none
+[roomba-5] [INFO] [1796363467.423503136] [roomba]: [154.2 s] lane 7/9, at (0.32, 1.64) facing 91 deg, cover, covered 63%, tags seen none
+[roomba-5] [INFO] [1796363469.467614120] [roomba]: [156.2 s] lane 7/9, at (0.31, 1.89) facing 93 deg, cover, covered 64%, tags seen none
+[roomba-5] [INFO] [1796363471.522578910] [roomba]: [158.3 s] lane 7/9, at (0.31, 1.89) facing 42 deg, cover, covered 64%, tags seen none
+[roomba-5] [WARN] [1796363472.209158431] [roomba]: Re-localized from tags 8 and 24: (0.02, 2.03) facing 66 deg
+[roomba-5] [INFO] [1796363473.565332723] [roomba]: [160.3 s] lane 7/9, at (0.03, 2.03) facing 39 deg, stay inside, covered 64%, tags seen {8: 10, 24: 9, 21: 4}
+[roomba-5] [INFO] [1796363475.616721986] [roomba]: [162.3 s] lane 7/9, at (0.06, 2.04) facing -2 deg, stay inside, covered 65%, tags seen {21: 10, 24: 10, 8: 4, 2: 6}
+[roomba-5] [INFO] [1796363477.668409868] [roomba]: [164.4 s] lane 7/9, at (0.37, 2.04) facing -3 deg, stay inside, covered 66%, tags seen {21: 21, 24: 21, 2: 8}
+[roomba-5] [INFO] [1796363479.667216437] [roomba]: [166.4 s] lane 7/9, at (0.70, 2.03) facing -3 deg, cover, covered 67%, tags seen {21: 20, 24: 19, 2: 13}
+[roomba-5] [INFO] [1796363481.666562814] [roomba]: [168.4 s] lane 7/9, at (1.07, 2.01) facing -3 deg, cover, covered 69%, tags seen {2: 20, 21: 20, 0: 4}
+[roomba-5] [INFO] [1796363483.665375446] [roomba]: [170.4 s] lane 7/9, at (1.44, 2.00) facing -4 deg, cover, covered 71%, tags seen {0: 11, 2: 14, 21: 20, 9: 2}
+[roomba-5] [INFO] [1796363485.725387128] [roomba]: [172.4 s] lane 7/9, at (1.80, 2.00) facing -6 deg, cover, covered 73%, tags seen {0: 17, 2: 3, 9: 10, 21: 20}
+[roomba-5] [INFO] [1796363487.716661306] [roomba]: [174.4 s] lane 7/9, at (2.15, 1.98) facing -10 deg, cover, covered 74%, tags seen {0: 20, 21: 17}
+[roomba-5] [INFO] [1796363489.769315986] [roomba]: [176.5 s] lane 8/9, at (2.43, 1.92) facing -19 deg, cover, covered 76%, tags seen {0: 5}
+[roomba-5] [INFO] [1796363491.768755513] [roomba]: [178.5 s] lane 8/9, at (2.43, 1.92) facing 46 deg, cover, covered 76%, tags seen none
+[roomba-5] [INFO] [1796363493.765101649] [roomba]: [180.5 s] lane 8/9, at (2.46, 1.92) facing 94 deg, cover, covered 76%, tags seen {0: 8, 9: 5}
+[roomba-5] [INFO] [1796363495.824316199] [roomba]: [182.5 s] lane 8/9, at (2.48, 2.03) facing 102 deg, cover, covered 76%, tags seen {0: 4, 9: 17, 24: 16}
+[roomba-5] [INFO] [1796363497.867739176] [roomba]: [184.6 s] lane 8/9, at (2.46, 2.17) facing 140 deg, cover, covered 77%, tags seen {9: 16, 24: 13}
+[roomba-5] [INFO] [1796363499.870517532] [roomba]: [186.6 s] lane 8/9, at (2.46, 2.18) facing -179 deg, cover, covered 77%, tags seen {9: 9, 24: 7, 7: 1}
+[roomba-5] [INFO] [1796363501.918244592] [roomba]: [188.6 s] lane 8/9, at (2.23, 2.21) facing 177 deg, cover, covered 78%, tags seen {24: 20, 7: 3}
+[roomba-5] [INFO] [1796363503.966996911] [roomba]: [190.7 s] lane 8/9, at (1.93, 2.24) facing 180 deg, cover, covered 79%, tags seen {24: 20, 7: 5, 23: 6}
+[roomba-5] [INFO] [1796363506.015653229] [roomba]: [192.7 s] lane 8/9, at (1.58, 2.26) facing -178 deg, cover, covered 80%, tags seen {24: 9, 7: 7, 23: 16}
+[roomba-5] [INFO] [1796363508.015922607] [roomba]: [194.7 s] lane 8/9, at (1.22, 2.27) facing -176 deg, cover, covered 82%, tags seen {23: 17, 7: 12}
+[roomba-5] [INFO] [1796363510.065353763] [roomba]: [196.8 s] lane 8/9, at (0.85, 2.27) facing -173 deg, cover, covered 83%, tags seen {7: 20, 23: 17}
+[roomba-5] [INFO] [1796363512.117675578] [roomba]: [198.8 s] lane 8/9, at (0.50, 2.25) facing -167 deg, cover, covered 85%, tags seen {7: 21, 23: 1}
+[roomba-5] [INFO] [1796363514.117484408] [roomba]: [200.8 s] lane 8/9, at (0.36, 2.26) facing -145 deg, cover, covered 85%, tags seen {7: 13}
+[roomba-5] [INFO] [1796363516.172463597] [roomba]: [202.9 s] lane 9/9, at (0.30, 2.17) facing -117 deg, cover, covered 85%, tags seen {7: 3}
+[roomba-5] [INFO] [1796363518.218411071] [roomba]: [204.9 s] lane 9/9, at (0.30, 2.17) facing -175 deg, cover, covered 85%, tags seen none
+[roomba-5] [INFO] [1796363520.268902738] [roomba]: [207.0 s] lane 9/9, at (0.30, 2.17) facing 127 deg, cover, covered 85%, tags seen none
+[roomba-5] [INFO] [1796363522.316720791] [roomba]: [209.0 s] lane 9/9, at (0.28, 2.29) facing 99 deg, cover, covered 86%, tags seen {8: 1}
+[roomba-5] [INFO] [1796363524.365547698] [roomba]: [211.1 s] lane 9/9, at (0.30, 2.36) facing 76 deg, cover, covered 86%, tags seen none
+[roomba-5] [INFO] [1796363526.366795348] [roomba]: [213.1 s] lane 9/9, at (0.31, 2.42) facing 46 deg, cover, covered 86%, tags seen none
+[roomba-5] [INFO] [1796363528.418844347] [roomba]: [215.2 s] lane 9/9, at (0.44, 2.45) facing 3 deg, cover, covered 87%, tags seen {21: 13, 2: 8}
+[roomba-5] [INFO] [1796363530.465431085] [roomba]: [217.2 s] lane 9/9, at (0.73, 2.50) facing 2 deg, cover, covered 88%, tags seen {2: 8, 21: 21, 24: 5, 0: 1}
+[roomba-5] [INFO] [1796363532.466513490] [roomba]: [219.2 s] lane 9/9, at (0.93, 2.56) facing -5 deg, stay inside, covered 88%, tags seen {2: 2, 21: 18, 24: 14, 0: 8}
+[roomba-5] [INFO] [1796363534.470031313] [roomba]: [221.2 s] lane 9/9, at (0.94, 2.55) facing -65 deg, stay inside, covered 88%, tags seen {21: 8, 0: 4, 22: 4}
+[roomba-5] [INFO] [1796363536.517734894] [roomba]: [223.3 s] lane 9/9, at (0.94, 2.55) facing -110 deg, stay inside, covered 88%, tags seen {21: 4, 2: 2, 22: 2, 23: 2, 3: 1}
+[roomba-5] [INFO] [1796363538.516541352] [roomba]: [225.3 s] lane 9/9, at (0.88, 2.35) facing -108 deg, stay inside, covered 88%, tags seen {23: 18, 22: 10, 3: 1}
+[roomba-5] [INFO] [1796363540.568532039] [roomba]: [227.3 s] lane 9/9, at (0.87, 2.32) facing -62 deg, cover, covered 88%, tags seen {22: 10, 23: 12, 3: 3, 2: 4}
+[roomba-5] [INFO] [1796363542.618576690] [roomba]: [229.4 s] lane 9/9, at (0.88, 2.32) facing -19 deg, cover, covered 88%, tags seen {21: 7, 2: 6, 22: 6, 3: 1}
+[roomba-5] [INFO] [1796363544.668893713] [roomba]: [231.4 s] lane 9/9, at (0.88, 2.32) facing -5 deg, cover, covered 88%, tags seen {2: 9, 21: 10, 22: 4, 0: 4, 3: 4}
+[roomba-5] [INFO] [1796363546.667366950] [roomba]: [233.4 s] lane 9/9, at (1.14, 2.31) facing 3 deg, cover, covered 88%, tags seen {2: 12, 21: 19, 24: 1, 0: 3}
+[roomba-5] [INFO] [1796363548.666640354] [roomba]: [235.4 s] lane 9/9, at (1.46, 2.30) facing 5 deg, cover, covered 88%, tags seen {21: 21, 0: 14, 2: 6}
+[roomba-5] [INFO] [1796363550.716015547] [roomba]: [237.4 s] lane 9/9, at (1.82, 2.30) facing 8 deg, cover, covered 89%, tags seen {21: 20, 0: 18, 9: 8}
+[roomba-5] [INFO] [1796363552.765636758] [roomba]: [239.5 s] lane 9/9, at (2.16, 2.32) facing 15 deg, cover, covered 89%, tags seen {0: 21, 21: 7}
+[roomba-5] [INFO] [1796363554.816653061] [roomba]: [241.5 s] lane 9/9, at (2.30, 2.32) facing 35 deg, cover, covered 89%, tags seen {0: 14}
+[roomba-5] [INFO] [1796363556.815539758] [roomba]: [243.5 s] lane 9/9, at (2.33, 2.32) facing 42 deg, cover, covered 90%, tags seen {0: 10}
+[roomba-5] [INFO] [1796363557.515412800] [roomba]: Finished (all lanes covered): covered 90%. Results in /home/ubuntu/hw5_runs/run_20261204_054830
+[motor_control-4] [ERROR] [1796363559.018211389] [motor_controller_node]: Error processing IMU data: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] [ERROR] [1796363559.022250771] [motor_controller_node]: Error processing IMU data: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] [ERROR] [1796363559.033037614] [motor_controller_node]: Error processing IMU data: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] [INFO] [1796363559.036794403] [motor_controller_node]: Robot stopped
+[motor_control-4] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] [INFO] [1796363559.041656984] [motor_controller_node]: Serial connection closed
+[motor_control-4] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[motor_control-4] Traceback (most recent call last):
+[motor_control-4]   File "/home/ubuntu/RoboticCSE276A/install/robot_control/lib/robot_control/motor_control", line 33, in <module>
+[motor_control-4]     sys.exit(load_entry_point('robot-control', 'console_scripts', 'motor_control')())
+[motor_control-4]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-4]   File "/home/ubuntu/RoboticCSE276A/build/robot_control/robot_control/motor_control.py", line 424, in main
+[motor_control-4]     rclpy.spin(node)
+[motor_control-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[motor_control-4]     executor.spin_once()
+[motor_control-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[motor_control-4]     self._spin_once_impl(timeout_sec)
+[motor_control-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[motor_control-4]     handler, entity, node = self.wait_for_ready_callbacks(
+[motor_control-4]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[motor_control-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[motor_control-4]     return next(self._cb_iter)
+[motor_control-4]            ^^^^^^^^^^^^^^^^^^^
+[motor_control-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 785, in _wait_for_ready_callbacks
+[motor_control-4]     raise ExternalShutdownException()
+[motor_control-4] rclpy.executors.ExternalShutdownException
+[ERROR] [motor_control-4]: process has died [pid 9246, exit code 1, cmd '/home/ubuntu/RoboticCSE276A/install/robot_control/lib/robot_control/motor_control --ros-args'].
+[ERROR] [apriltag_node-3]: process has died [pid 9245, exit code -9, cmd '/home/ubuntu/RoboticCSE276A/install/apriltag_ros/lib/apriltag_ros/apriltag_node --ros-args --params-file /tmp/launch_params_zy2zf4oy -r image_rect:=/camera/image_raw -r camera_info:=/camera/camera_info'].
+[ERROR] [foxglove_bridge-2]: process has died [pid 9244, exit code -9, cmd '/opt/ros/jazzy/lib/foxglove_bridge/foxglove_bridge --ros-args -r __node:=foxglove_bridge --params-file /tmp/launch_params__vqndoje'].
+[ERROR] [roomba-5]: process has died [pid 9247, exit code -9, cmd '/home/ubuntu/RoboticCSE276A/install/robot_control/lib/robot_control/roomba --ros-args'].
+[ERROR] [robot_vision_camera_node-1]: process has died [pid 9243, exit code -9, cmd '/home/ubuntu/RoboticCSE276A/install/robot_vision_camera/lib/robot_vision_camera/robot_vision_camera_node --ros-args -r __node:=robot_vision_camera --params-file /tmp/launch_params_9vbw39u4'].
