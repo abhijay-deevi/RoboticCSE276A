@@ -1,7 +1,8 @@
-# HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 8 tags on the walls (6 in tags).
+# HW5 map, in meters. 9 ft x 9 ft area, no obstacles, 12 tags on the walls (6 in tags).
 # Origin at the bottom-left corner (by tags 4 and 6); x along the bottom wall, y up the left wall.
-# Tags are 1.5 ft from each corner, numbered clockwise from the top of the right wall: 1, 2, 3, 4,
-# 6, 7, 8, then 0 (no tag 5).
+# Corner tags are 1.5 ft from each corner, numbered clockwise from the top of the right wall:
+# 1, 2, 3, 4, 6, 7, 8, then 0 (no tag 5). Tags 21-24 are in the middle of each wall, clockwise
+# from the right wall.
 
 room: 2.7432           # 9 ft
 boundary: 0.3048       # virtual wall: the robot's center stays 1 ft inside the real walls
@@ -19,3 +20,7 @@ tags:
   7: {x: 0.0,    y: 2.286}    # left wall, top
   8: {x: 0.4572, y: 2.7432}   # top wall, left
   0: {x: 2.286,  y: 2.7432}   # top wall, right
+  21: {x: 2.7432, y: 1.3716}  # right wall, middle
+  22: {x: 1.3716, y: 0.0}     # bottom wall, middle
+  23: {x: 0.0,    y: 1.3716}  # left wall, middle
+  24: {x: 1.3716, y: 2.7432}  # top wall, middle
